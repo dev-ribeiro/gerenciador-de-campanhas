@@ -2,6 +2,8 @@ package br.devribeiro.gerenciador.campanhas.domain.entities;
 
 import java.time.Instant;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import br.devribeiro.gerenciador.campanhas.domain.dto.BusinessDTO;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -48,8 +50,13 @@ public class Business {
 
 	@PrePersist
 	private void prePersist() {
+		BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+		this.password = encoder.encode(this.password);
+		
 		this.legalId = this.legalId.replaceAll("\\D", "");
+		
 		this.active = true;
+		
 		this.createdAt = Instant.now();
 		this.updatedAt = Instant.now();
 	}
