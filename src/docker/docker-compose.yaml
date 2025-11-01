@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  campanhas-postgres:
+    image: postgres:15
+    container_name: campanhas-postgres
+    environment:
+      POSTGRES_DB: campanhas
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "15555:5432"
+    volumes:
+      - campanhas_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  campanhas_postgres_data:
